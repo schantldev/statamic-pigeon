@@ -45,6 +45,7 @@ class Duplicate extends Action
         $items->each(function (Newsletter $newsletter) {
             $duplicate = $newsletter->replicate([
                 'sendout_count',
+                'batch_id',
                 'created_at',
                 'updated_at',
                 'sent_at',

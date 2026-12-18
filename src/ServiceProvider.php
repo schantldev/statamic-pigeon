@@ -73,7 +73,7 @@ class ServiceProvider extends AddonServiceProvider
             ], 'pigeon-lang');
 
             if (! $this->app->environment('testing')) {
-                $this->bootJobBatchesMigration();
+                $this->ensureBatchesTableExists();
             }
         }
 
@@ -82,14 +82,7 @@ class ServiceProvider extends AddonServiceProvider
         });
     }
 
-    /**
-     * The newsletter sendout relies on Laravel's job batches, which require
-     * the "job_batches" table. Instead of shipping a duplicate of Laravel's
-     * own migration, Laravel's "queue:batches-table" command is executed, so
-     * the generated migration always matches the framework version. It is
-     * picked up by the next "php artisan migrate".
-     */
-    private function bootJobBatchesMigration(): void
+    private function ensureBatchesTableExists(): void
     {
         $table = config('queue.batching.table', 'job_batches');
 
@@ -100,9 +93,7 @@ class ServiceProvider extends AddonServiceProvider
 
             Artisan::call('queue:batches-table');
         } catch (Throwable) {
-            // Don't let a missing or unusable database connection (e.g.
-            // build steps that run artisan without a database) break the
-            // command at hand.
+            // ignore
         }
     }
 
