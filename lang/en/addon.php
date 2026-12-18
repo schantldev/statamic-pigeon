@@ -21,6 +21,10 @@ return [
     'settings_mail_from_desc'               => 'The sender address that is shown to subscribers when receiving a newsletter',
     'settings_return_path'                  => 'Return-Path email',
     'settings_return_path_desc'             => 'The email address that receives bounces (automated delivery failure reports).',
+    'settings_default_list_id'              => 'Default Newsletter List-ID',
+    'settings_default_list_id_desc'         => 'Included in the header of every newsletter, used to uniquely identify the entire newsletter list.',
+    'settings_default_list_name'            => 'List name',
+    'settings_default_list_name_desc'       => 'A descriptive name of the List-ID.',
 
     'settings_tab_double_opt_in'            => 'Double Opt-In',
     'settings_double_opt_in'                => 'Double Opt-In',

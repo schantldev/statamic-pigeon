@@ -42,6 +42,31 @@ class SettingsBlueprint extends Blueprint
                                 ],
                             ],
                         ],
+                        'newsletter_list' => [
+                            'fields' => [
+                                [
+                                    'handle' => 'default_list_id',
+                                    'field'  => [
+                                        'type' => 'text',
+                                        'display' => __('pigeon::addon.default_list_id'),
+                                        'instructions' => __('pigeon::addon.default_list_id_desc'),
+                                        'default' => 'newsletter',
+                                        'width' => 66,
+                                        'validate' => 'required|regex:/^[a-z0-9-]+$/i',
+                                    ],
+                                ],
+                                [
+                                    'handle' => 'default_list_name',
+                                    'field'  => [
+                                        'type' => 'text',
+                                        'display' => __('pigeon::addon.default_list_name'),
+                                        'instructions' => __('pigeon::addon.default_list_name_desc'),
+                                        'width' => 33,
+                                        'validate' => '',
+                                    ],
+                                ],
+                            ],
+                        ],
                         'pages' => [
                             'fields' => [
                                 [

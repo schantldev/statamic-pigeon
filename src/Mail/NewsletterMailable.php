@@ -29,6 +29,10 @@ abstract class NewsletterMailable extends Mailable
 
     public ?string $fromEmail;
 
+    public ?string $listId;
+
+    public ?string $listName;
+
     public string $newsletterType = 'newsletter';
 
     public Value $newsletterBuilder;
@@ -50,6 +54,9 @@ abstract class NewsletterMailable extends Mailable
         $this->fromName = Arr::get($this->settings->raw(), 'send_from_name', config('mail.from.name'));
         $this->fromEmail = Arr::get($this->settings->raw(), 'send_from_email', config('mail.from.address'));
         $this->from($this->fromEmail, $this->fromName);
+
+        $this->listId = Arr::get($this->settings->raw(), 'default_list_id') ?? 'newsletter';
+        $this->listName = Arr::get($this->settings->raw(), 'default_list_name');
 
         $settingsBlueprint = SettingsBlueprint::make();
         $settingsValues = $settingsBlueprint->fields()->addValues($this->settings->raw())->augment()->values();

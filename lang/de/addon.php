@@ -21,6 +21,10 @@ return [
     'settings_mail_from_desc'               => 'Die Sender-Adresse, welche Abonennten gezeigt wird, wenn sie einen Newsletter erhalten.',
     'settings_return_path'                  => 'Return-Path E-Mail',
     'settings_return_path_desc'             => 'Die E-Mail Adresse an die Bounces (automatische Zustellungsfehlerberichte) gesendet werden.',
+    'settings_default_list_id'              => 'Standard Newsletter List-ID',
+    'settings_default_list_id_desc'         => 'Ist im Header eines jeden Newsletters und dient zur eindeutigen Identifikation der gesamten Newsletter Liste.',
+    'settings_default_list_name'            => 'Listen Name',
+    'settings_default_list_name_desc'       => 'Ein beschreibender Name der List-ID.',
 
     'settings_tab_double_opt_in'            => 'Double Opt-In',
     'settings_double_opt_in'                => 'Double Opt-In',

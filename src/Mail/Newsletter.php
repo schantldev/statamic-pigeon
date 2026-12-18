@@ -5,6 +5,7 @@ namespace SchantlDev\Pigeon\Mail;
 use Illuminate\Mail\Mailables\Headers;
 use SchantlDev\Pigeon\Models\Newsletter as NewsletterModel;
 use SchantlDev\Pigeon\Models\Subscriber;
+use Statamic\Support\Str;
 
 class Newsletter extends NewsletterMailable
 {
@@ -19,13 +20,40 @@ class Newsletter extends NewsletterMailable
 
     public function headers(): Headers
     {
-        return new Headers(
-            text: [
-                'List-Id' => '',
-                'List-Unsubscribe' => "<{$this->subscriber->cancelSubscriptionOneClickLink()}>",
-                'List-Unsubscribe-Post' => 'List-Unsubscribe=One-Click',
-            ],
-        );
+        $text = [
+            'List-Unsubscribe' => "<{$this->subscriber->cancelSubscriptionOneClickLink()}>",
+            'List-Unsubscribe-Post' => 'List-Unsubscribe=One-Click',
+        ];
+
+        if ($listId = $this->listIdHeader()) {
+            $text['List-Id'] = $listId;
+        }
+
+        return new Headers(text: $text);
+    }
+
+    /**
+     * The List-Id header according to RFC 2919
+     */
+    protected function listIdHeader(): ?string
+    {
+        $domain = Str::after($this->fromEmail ?? '', '@') ?: 'localhost';
+        $listId = Str::slug($this->listId) ?: 'newsletter';
+
+        $value = "{$listId}.{$domain}";
+
+        if ($this->listName) {
+            $listName = $this->listName;
+
+            // A phrase containing special characters must be a quoted string.
+            if (Str::of($listName)->match('/[()<>@,;:".\[\]\x00-\x1F\x7F]/')->isNotEmpty()) {
+                $listName = '"'.str_replace(['\\', '"'], ['\\\\', '\\"'], $listName).'"';
+            }
+
+            return "{$listName} <{$value}>";
+        }
+
+        return "<{$value}>";
     }
 
     public function build(): static

@@ -1,6 +1,5 @@
 <?php
 
-use ReflectionMethod;
 use SchantlDev\Pigeon\Fieldtypes\NewsletterLists;
 use SchantlDev\Pigeon\Models\NewsletterList;
 
