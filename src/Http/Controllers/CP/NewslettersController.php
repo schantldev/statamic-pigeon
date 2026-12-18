@@ -96,7 +96,7 @@ class NewslettersController extends CpController
             Toast::success(__('Saved'));
 
             return [
-                'redirect' => cp_route('newsletter.index'),
+                'redirect' => cp_route('newsletters.index'),
             ];
         } catch (\Exception $e) {
             return response([

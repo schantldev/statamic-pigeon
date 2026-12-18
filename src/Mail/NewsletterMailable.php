@@ -27,6 +27,8 @@ abstract class NewsletterMailable extends Mailable
 
     public ?string $fromName;
 
+    public ?string $fromEmail;
+
     public string $newsletterType = 'newsletter';
 
     public Value $newsletterBuilder;
@@ -45,7 +47,9 @@ abstract class NewsletterMailable extends Mailable
     {
         $this->settings = Pigeon::settings();
 
-        $this->fromName = Arr::get($this->settings->raw(), 'send_from_name', '');
+        $this->fromName = Arr::get($this->settings->raw(), 'send_from_name', config('mail.from.name'));
+        $this->fromEmail = Arr::get($this->settings->raw(), 'send_from_email', config('mail.from.address'));
+        $this->from($this->fromEmail, $this->fromName);
 
         $settingsBlueprint = SettingsBlueprint::make();
         $settingsValues = $settingsBlueprint->fields()->addValues($this->settings->raw())->augment()->values();

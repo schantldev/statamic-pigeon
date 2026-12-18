@@ -22,7 +22,9 @@ class CreateSubscriber
              * Check if the email already exists in the database and whether the user has unsubscribed from the
              * newsletter. If so, send a new double-opt-in mail for reactivation or reactivate the email directly.
             */
-            if ($manualCreation === false && $subscriber = Subscriber::where('email', )->first()) {
+            $subscriber = Subscriber::where('email', $data['email'])->first();
+
+            if (! $manualCreation && $subscriber) {
                 if ($subscriber->active === false) {
                     if ($doubleOptInEnabled) {
                         $sendDoubleOptIn = new SendDoubleOptIn();
@@ -38,6 +40,10 @@ class CreateSubscriber
                 return $subscriber;
             }
 
+            if ($manualCreation && $subscriber) {
+                throw new SubscriberAlreadyExists();
+            }
+
             if (! isset($data['site_handle'])) {
                 $data['site_handle'] = Site::current()->handle();
             }
@@ -47,10 +53,17 @@ class CreateSubscriber
                 false => ! $doubleOptInEnabled, // follow the double opt-in setting
             };
 
-            $subscriber = Subscriber::create(array_merge($data, [
-                'security_token' => Str::ulid()->toString(),
-                'active' => $activeValue
-            ]));
+            if (! $manualCreation && $subscriber) {
+                $subscriber->active = $activeValue;
+                $subscriber->deleted_at = null;
+            }
+
+            if (! $subscriber) {
+                $subscriber = Subscriber::create(array_merge($data, [
+                    'security_token' => Str::ulid()->toString(),
+                    'active' => $activeValue
+                ]));
+            }
 
             if ($newsletterLists) $subscriber->lists()->sync($newsletterLists);
 
@@ -61,8 +74,8 @@ class CreateSubscriber
 
             return $subscriber;
         } catch (QueryException $e) {
-            $errorCode = $e->errorInfo[1];
-            if ($errorCode == 1062) {
+            $errorCode = $e->errorInfo[0];
+            if ($errorCode == 23000) {
                 throw new SubscriberAlreadyExists();
             }
         }

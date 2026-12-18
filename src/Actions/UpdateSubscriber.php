@@ -9,7 +9,7 @@ class UpdateSubscriber
 
     public function __invoke(Subscriber $subscriber, array $data, ?array $newsletterLists): void
     {
-        $subscriber->fill($data)->save();
+        $subscriber->update($data);
 
         if ($newsletterLists) $subscriber->lists()->sync($newsletterLists);
     }

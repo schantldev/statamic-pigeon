@@ -9,6 +9,6 @@ class ActivateSubscriber
 
     public function __invoke(Subscriber $subscriber): void
     {
-        $subscriber->update(['active' => true]);
+        $subscriber->deleted_at === null && $subscriber->update(['active' => true]);
     }
 }

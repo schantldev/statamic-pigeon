@@ -8,11 +8,21 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 
 #[Fillable(['email', 'security_token', 'site_handle', 'tester', 'active', 'merge'])]
 class Subscriber extends Model
 {
     use SoftDeletes;
+
+    #[Override]
+    protected function casts(): array
+    {
+        return [
+            'active'=> 'bool',
+            'tester'=> 'bool',
+        ];
+    }
 
     public function lists(): BelongsToMany
     {
@@ -29,6 +39,12 @@ class Subscriber extends Model
     protected function whereActive(Builder $query): void
     {
         $query->where('active', true);
+    }
+
+    #[Scope]
+    protected function whereInactive(Builder $query): void
+    {
+        $query->where('active', false);
     }
 
     public function activateSubscriptionLink()
