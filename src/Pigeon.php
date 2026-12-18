@@ -2,7 +2,6 @@
 
 namespace SchantlDev\Pigeon;
 
-
 use Statamic\Contracts\Addons\Settings;
 use Statamic\Facades\Addon;
 

@@ -18,6 +18,7 @@ class PigeonSettings extends Tags
         $settingsBlueprint = SettingsBlueprint::make();
         $this->settings = $settingsBlueprint->fields()->addValues(Pigeon::settings()->raw())->augment()->values();
     }
+
     public function wildcard($tag)
     {
         $value = $this->settings->get($tag);

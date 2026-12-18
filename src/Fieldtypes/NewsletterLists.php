@@ -10,6 +10,7 @@ use Statamic\Fieldtypes\Checkboxes;
 class NewsletterLists extends Checkboxes
 {
     protected $icon = 'fieldtype-list';
+
     protected $selectable = false;
 
     protected $selectableInForms = true;
@@ -40,8 +41,8 @@ class NewsletterLists extends Checkboxes
             'options' => collect($this->getOptions())
                 ->filter(fn (array $option) => collect(NewsletterList::find($option['key'])->sites)->contains(Site::current()->handle()))
                 ->mapWithKeys(fn (array $option) => [$option['key'] => [
-                        ...NewsletterList::find($option['key'])->only(['name', 'description']),
-                    ]])
+                    ...NewsletterList::find($option['key'])->only(['name', 'description']),
+                ]])
                 ->all(),
         ];
     }

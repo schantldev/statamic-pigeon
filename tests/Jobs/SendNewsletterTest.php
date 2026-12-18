@@ -1,12 +1,12 @@
 <?php
 
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Mail;
 use SchantlDev\Pigeon\Jobs\SendNewsletter;
 use SchantlDev\Pigeon\Mail\Newsletter as NewsletterMailable;
 use SchantlDev\Pigeon\Models\Newsletter;
 use SchantlDev\Pigeon\Models\NewsletterList;
 use SchantlDev\Pigeon\Models\Subscriber;
-use Illuminate\Support\Carbon;
 
 beforeEach(function () {
     fakeAddonSettings();

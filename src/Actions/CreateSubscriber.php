@@ -11,7 +11,6 @@ use Statamic\Facades\Site;
 
 class CreateSubscriber
 {
-
     public function __invoke(array $data, ?array $newsletterLists, bool $manualCreation = false): ?Subscriber
     {
         try {
@@ -27,28 +26,30 @@ class CreateSubscriber
             if (! $manualCreation && $subscriber) {
                 if ($subscriber->active === false) {
                     if ($doubleOptInEnabled) {
-                        $sendDoubleOptIn = new SendDoubleOptIn();
+                        $sendDoubleOptIn = new SendDoubleOptIn;
                         $sendDoubleOptIn($subscriber);
                     } else {
                         $subscriber->active = true;
                         $subscriber->save();
                     }
 
-                    if ($newsletterLists) $subscriber->lists()->sync($newsletterLists);
+                    if ($newsletterLists) {
+                        $subscriber->lists()->sync($newsletterLists);
+                    }
                 }
 
                 return $subscriber;
             }
 
             if ($manualCreation && $subscriber) {
-                throw new SubscriberAlreadyExists();
+                throw new SubscriberAlreadyExists;
             }
 
             if (! isset($data['site_handle'])) {
                 $data['site_handle'] = Site::current()->handle();
             }
 
-            $activeValue = match($manualCreation) {
+            $activeValue = match ($manualCreation) {
                 true => $data['active'], // when creating manually, pick whatever value is there from the publish form
                 false => ! $doubleOptInEnabled, // follow the double opt-in setting
             };
@@ -61,14 +62,16 @@ class CreateSubscriber
             if (! $subscriber) {
                 $subscriber = Subscriber::create(array_merge($data, [
                     'security_token' => Str::ulid()->toString(),
-                    'active' => $activeValue
+                    'active' => $activeValue,
                 ]));
             }
 
-            if ($newsletterLists) $subscriber->lists()->sync($newsletterLists);
+            if ($newsletterLists) {
+                $subscriber->lists()->sync($newsletterLists);
+            }
 
             if (! $manualCreation && $doubleOptInEnabled) {
-                $sendDoubleOptIn = new SendDoubleOptIn();
+                $sendDoubleOptIn = new SendDoubleOptIn;
                 $sendDoubleOptIn($subscriber->refresh());
             }
 
@@ -76,7 +79,7 @@ class CreateSubscriber
         } catch (QueryException $e) {
             $errorCode = $e->errorInfo[0];
             if ($errorCode == 23000) {
-                throw new SubscriberAlreadyExists();
+                throw new SubscriberAlreadyExists;
             }
         }
 

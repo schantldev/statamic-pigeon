@@ -14,7 +14,7 @@ class ListBlueprint extends Blueprint
                     'fields' => [
                         [
                             'handle' => 'name',
-                            'field'  => [
+                            'field' => [
                                 'type' => 'text',
                                 'width' => '50',
                                 'display' => __('pigeon::list.name'),
@@ -24,7 +24,7 @@ class ListBlueprint extends Blueprint
                         ],
                         [
                             'handle' => 'sites',
-                            'field'  => [
+                            'field' => [
                                 'type' => 'sites',
                                 'mode' => 'select',
                                 'width' => '50',
@@ -36,7 +36,7 @@ class ListBlueprint extends Blueprint
                         ],
                         [
                             'handle' => 'description',
-                            'field'  => [
+                            'field' => [
                                 'type' => 'textarea',
                                 'width' => '100',
                                 'display' => __('pigeon::list.description'),
@@ -49,7 +49,7 @@ class ListBlueprint extends Blueprint
                     'fields' => [
                         [
                             'handle' => 'enforce_subscribe',
-                            'field'  => [
+                            'field' => [
                                 'type' => 'toggle',
                                 'display' => __('pigeon::list.enforce_subscribe'),
                                 'instructions' => __('pigeon::list.enforce_subscribe_instructions'),
@@ -59,7 +59,7 @@ class ListBlueprint extends Blueprint
                         ],
                         [
                             'handle' => 'subscribers_count',
-                            'field'  => [
+                            'field' => [
                                 'type' => 'integer',
                                 'visibility' => 'read_only',
                                 'display' => __('pigeon::subscriber.model_name_plural'),
@@ -68,7 +68,7 @@ class ListBlueprint extends Blueprint
                         ],
                         [
                             'handle' => 'created_at',
-                            'field'  => [
+                            'field' => [
                                 'type' => 'date',
                                 'visibility' => 'read_only',
                                 'display' => __('pigeon::list.created_at'),

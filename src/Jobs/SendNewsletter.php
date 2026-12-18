@@ -14,14 +14,13 @@ use SchantlDev\Pigeon\Models\Subscriber;
 
 class SendNewsletter implements ShouldQueue
 {
-    use Queueable, Dispatchable;
+    use Dispatchable, Queueable;
 
     public function __construct(
         private Newsletter $newsletter,
         private readonly ?Collection $lists,
         private readonly Carbon $sendoutTime
-    )
-    {
+    ) {
         // ignore
     }
 

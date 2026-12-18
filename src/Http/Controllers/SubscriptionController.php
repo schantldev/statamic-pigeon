@@ -27,12 +27,13 @@ class SubscriptionController
             $successPageId = Addon::settings()->get('subscribe_success_page', null);
             $redirect = $successPageId ? Entry::find($successPageId)->url() : Site::default()->url();
 
-            $activate = new ActivateSubscriber();
+            $activate = new ActivateSubscriber;
             $activate($subscriber);
 
             return redirect($redirect);
         } catch (Exception $e) {
             Log::error($e);
+
             return response($e->getMessage(), 428);
         }
     }
@@ -57,6 +58,7 @@ class SubscriptionController
             ]);
         } catch (Exception $e) {
             Log::error($e);
+
             return response($e->getMessage(), 428);
         }
     }
@@ -73,12 +75,13 @@ class SubscriptionController
             $unsubscribeSuccessPageId = Addon::settings()->get('unsubscribe_success_page', null);
             $redirect = $unsubscribeSuccessPageId ? Entry::find($unsubscribeSuccessPageId)->url() : Site::default()->url();
 
-            $unsubscribe = new Unsubscribe();
+            $unsubscribe = new Unsubscribe;
             $unsubscribe($subscriber);
 
             return redirect($redirect);
         } catch (Exception $e) {
             Log::error($e);
+
             return response($e->getMessage(), 428);
         }
     }
@@ -90,7 +93,7 @@ class SubscriptionController
             $subscriber = Subscriber::where('security_token', request('token'))->first();
 
             if ($subscriber) {
-                $unsubscribe = new Unsubscribe();
+                $unsubscribe = new Unsubscribe;
                 $unsubscribe($subscriber);
             }
         } catch (Exception $e) {

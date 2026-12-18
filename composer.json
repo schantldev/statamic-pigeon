@@ -8,7 +8,8 @@
     "mockery/mockery": "^1.5",
     "nunomaduro/collision": "^8.9",
     "pestphp/pest": "^5.3",
-    "orchestra/testbench": "^11.0"
+    "orchestra/testbench": "^11.0",
+    "laravel/pint": "^1.33"
   },
   "autoload": {
     "psr-4": {

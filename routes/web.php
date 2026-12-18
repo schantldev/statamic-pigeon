@@ -3,7 +3,6 @@
 namespace SchantlDev\Pigeon;
 
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
-use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Support\Facades\Route;
 use SchantlDev\Pigeon\Http\Controllers\SubscriptionController;
 

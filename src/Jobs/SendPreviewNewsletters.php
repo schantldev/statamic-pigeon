@@ -13,7 +13,7 @@ use SchantlDev\Pigeon\Models\Subscriber;
 
 class SendPreviewNewsletters implements ShouldQueue
 {
-    use Queueable, Dispatchable;
+    use Dispatchable, Queueable;
 
     public function __construct(private readonly Newsletter $newsletter, private ?Collection $subscriberEmails = null)
     {

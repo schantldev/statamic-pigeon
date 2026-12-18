@@ -20,6 +20,7 @@ class NewsletterListsController extends CpController
     use QueriesFilters;
 
     public string $defaultSortColumn = 'name';
+
     public string $defaultSortDirection = 'asc';
 
     public function index()
@@ -89,7 +90,7 @@ class NewsletterListsController extends CpController
         try {
             NewsletterList::create([
                 'list_id' => Str::ulid(),
-                ...$values
+                ...$values,
             ]);
             Toast::success(__('Saved'));
 

@@ -2,6 +2,7 @@
 
 use SchantlDev\Pigeon\Mail\NewsletterPreview;
 use Statamic\Addons\FileSettings;
+use Statamic\Contracts\Addons\Settings;
 use Statamic\Contracts\Addons\SettingsRepository;
 use Statamic\Facades\Addon;
 
@@ -11,23 +12,23 @@ use Statamic\Facades\Addon;
  */
 function fakeAddonSettings(array $values = []): void
 {
-    app()->instance(SettingsRepository::class, new class($values) extends \Statamic\Addons\SettingsRepository
+    app()->instance(SettingsRepository::class, new class($values) extends Statamic\Addons\SettingsRepository
     {
         public function __construct(private readonly array $values) {}
 
-        public function find(string $addon): ?\Statamic\Contracts\Addons\Settings
+        public function find(string $addon): ?Settings
         {
             $addon = Addon::get($addon);
 
             return $addon ? new FileSettings($addon, $this->values) : null;
         }
 
-        public function save(\Statamic\Contracts\Addons\Settings $settings): bool
+        public function save(Settings $settings): bool
         {
             return true;
         }
 
-        public function delete(\Statamic\Contracts\Addons\Settings $settings): bool
+        public function delete(Settings $settings): bool
         {
             return true;
         }

@@ -39,6 +39,6 @@ class NewsletterListsCollection extends ResourceCollection
     {
         $this->setColumns();
 
-        return ['meta' => ['columns' => $this->visibleColumns()],];
+        return ['meta' => ['columns' => $this->visibleColumns()]];
     }
 }

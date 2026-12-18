@@ -1,5 +1,7 @@
 <?php
 
+use Tests\TestCase;
+
 require_once __DIR__.'/Support/functions.php';
 
-uses(Tests\TestCase::class)->in(__DIR__);
+uses(TestCase::class)->in(__DIR__);

@@ -5,7 +5,9 @@ use SchantlDev\Pigeon\Models\NewsletterList;
 use SchantlDev\Pigeon\Models\Subscriber;
 use SchantlDev\Pigeon\Pigeon;
 use Statamic\Facades\Addon;
+use Statamic\Facades\Collection;
 use Statamic\Facades\Entry;
+use Statamic\Facades\Site;
 use Statamic\Testing\Concerns\PreventsSavingStacheItemsToDisk;
 
 uses(PreventsSavingStacheItemsToDisk::class);
@@ -16,7 +18,7 @@ uses(PreventsSavingStacheItemsToDisk::class);
  */
 function subscriptionTestPage(string $slug): string
 {
-    Statamic\Facades\Collection::make('pages')
+    Collection::make('pages')
         ->routes('/{slug}')
         ->save();
 
@@ -86,7 +88,7 @@ describe('activate', function () {
 
         $response = $this->get('/api/pigeon/subscription/activate?email=jane@example.com&token=activate-token');
 
-        $response->assertRedirect(Statamic\Facades\Site::default()->url());
+        $response->assertRedirect(Site::default()->url());
     });
 
     it('returns 428 when the subscriber cannot be found', function () {
@@ -203,7 +205,7 @@ describe('manage', function () {
 
         $response = $this->get('/api/pigeon/subscription/manage?email=jane@example.com&token=manage-token');
 
-        $response->assertRedirect(Statamic\Facades\Site::default()->url());
+        $response->assertRedirect(Site::default()->url());
     });
 
     it('returns 428 when no active subscriber matches', function () {

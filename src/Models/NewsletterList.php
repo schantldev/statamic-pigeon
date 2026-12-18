@@ -15,6 +15,7 @@ use SchantlDev\Pigeon\Database\Factories\NewsletterListFactory;
 class NewsletterList extends Model
 {
     use HasFactory, SoftDeletes;
+
     public function casts(): array
     {
         return [

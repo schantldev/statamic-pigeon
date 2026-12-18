@@ -20,6 +20,7 @@ use Statamic\Http\Requests\FilteredRequest;
 class NewslettersController extends CpController
 {
     public string $defaultSortColumn = 'id';
+
     public string $defaultSortDirection = 'desc';
 
     public function index()
@@ -145,11 +146,11 @@ class NewslettersController extends CpController
             $newsletter->update($values);
 
             return response([
-                'message' => __('Saved')
+                'message' => __('Saved'),
             ], Response::HTTP_OK);
         } catch (\Exception $e) {
             return response([
-                'message' => __('Something went wrong')
+                'message' => __('Something went wrong'),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
@@ -194,6 +195,6 @@ class NewslettersController extends CpController
         $sendoutTime = request('sendout_time') ? Carbon::parse(request('sendout_time')) : now();
         $sendoutTime->isPast() && $sendoutTime = now(); // don't allow a time in the past
 
-        SendNewsletter::dispatch($newsletter, NewsletterList::findMany(request('lists')), $sendoutTime,);
+        SendNewsletter::dispatch($newsletter, NewsletterList::findMany(request('lists')), $sendoutTime);
     }
 }

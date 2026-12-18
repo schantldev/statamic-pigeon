@@ -16,9 +16,9 @@ class NewsletterBlueprint extends Blueprint
                             'fields' => [
                                 [
                                     'import' => 'pigeon::newsletter_builder',
-                                ]
+                                ],
                             ],
-                        ]
+                        ],
                     ],
                 ],
                 __('pigeon::newsletter.sendout_settings') => [
@@ -27,7 +27,7 @@ class NewsletterBlueprint extends Blueprint
                             'fields' => [
                                 [
                                     'handle' => 'subject',
-                                    'field'  => [
+                                    'field' => [
                                         'type' => 'text',
                                         'width' => '100',
                                         'display' => __('pigeon::newsletter.subject'),
@@ -44,7 +44,7 @@ class NewsletterBlueprint extends Blueprint
                                         'fields' => [
                                             [
                                                 'handle' => 'utm_source',
-                                                'field'  => [
+                                                'field' => [
                                                     'type' => 'text',
                                                     'width' => '33',
                                                     'default' => 'newsletter',
@@ -57,7 +57,7 @@ class NewsletterBlueprint extends Blueprint
                                             ],
                                             [
                                                 'handle' => 'utm_campaign',
-                                                'field'  => [
+                                                'field' => [
                                                     'type' => 'utm_campaign_slug',
                                                     'from' => 'subject',
                                                     'width' => '33',
@@ -70,7 +70,7 @@ class NewsletterBlueprint extends Blueprint
                                             ],
                                             [
                                                 'handle' => 'use_tracking_links',
-                                                'field'  => [
+                                                'field' => [
                                                     'type' => 'toggle',
                                                     'width' => '33',
                                                     'display' => __('pigeon::newsletter.use_tracking_links'),
@@ -84,17 +84,17 @@ class NewsletterBlueprint extends Blueprint
                                                 // Set when the newsletter is sent out. A hidden sub-field is
                                                 // needed so the group fieldtype doesn't drop it on save.
                                                 'handle' => 'lists',
-                                                'field'  => [
+                                                'field' => [
                                                     'type' => 'hidden',
                                                     'listable' => false,
                                                 ],
                                             ],
-                                        ]
-                                    ]
+                                        ],
+                                    ],
                                 ],
                                 [
                                     'handle' => 'sent_at',
-                                    'field'  => [
+                                    'field' => [
                                         'type' => 'hidden',
                                         'width' => '100',
                                         'display' => __('pigeon::newsletter.sent'),
@@ -104,7 +104,7 @@ class NewsletterBlueprint extends Blueprint
                                 ],
                                 [
                                     'handle' => 'sendout_count',
-                                    'field'  => [
+                                    'field' => [
                                         'type' => 'hidden',
                                         'width' => '100',
                                         'display' => __('pigeon::newsletter.sendout_count'),
@@ -113,7 +113,7 @@ class NewsletterBlueprint extends Blueprint
                                 ],
                                 [
                                     'handle' => 'send_utility',
-                                    'field'  => [
+                                    'field' => [
                                         'type' => 'send_utility',
                                         'width' => '100',
                                         'display' => __('pigeon::newsletter.send_utility'),
@@ -122,9 +122,9 @@ class NewsletterBlueprint extends Blueprint
                                 ],
                             ],
                         ],
-                    ]
-                ]
-            ]
+                    ],
+                ],
+            ],
         ]);
     }
 }

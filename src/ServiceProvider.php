@@ -14,8 +14,8 @@ use SchantlDev\Pigeon\Http\Controllers\CP\SubscribersActionController;
 use SchantlDev\Pigeon\Http\Controllers\CP\SubscribersController as SubscribersCPController;
 use SchantlDev\Pigeon\Http\Filters\ActiveSubscribersFilter;
 use SchantlDev\Pigeon\Models\Newsletter;
-use SchantlDev\Pigeon\Models\Subscriber;
 use SchantlDev\Pigeon\Models\NewsletterList;
+use SchantlDev\Pigeon\Models\Subscriber;
 use SchantlDev\Pigeon\Policies\NewsletterListPolicy;
 use SchantlDev\Pigeon\Policies\NewsletterPolicy;
 use SchantlDev\Pigeon\Policies\SubscriberPolicy;
@@ -35,6 +35,7 @@ class ServiceProvider extends AddonServiceProvider
         'publicDirectory' => 'resources/dist',
         'hotFile' => __DIR__.'/../resources/dist/hot',
     ];
+
     protected $policies = [
         Newsletter::class => NewsletterPolicy::class,
         Subscriber::class => SubscriberPolicy::class,
@@ -176,5 +177,4 @@ class ServiceProvider extends AddonServiceProvider
 
         return $this;
     }
-
 }

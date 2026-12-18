@@ -3,8 +3,8 @@
 namespace SchantlDev\Pigeon\Actions;
 
 use Illuminate\Support\Facades\Mail;
-use SchantlDev\Pigeon\Models\Subscriber;
 use SchantlDev\Pigeon\Mail\DoubleOptIn;
+use SchantlDev\Pigeon\Models\Subscriber;
 
 class SendDoubleOptIn
 {

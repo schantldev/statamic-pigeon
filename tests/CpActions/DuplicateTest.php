@@ -33,7 +33,7 @@ it('replicates a newsletter without sendout data', function () {
         'created_at' => Carbon::parse('2020-01-01 08:00:00'),
     ]);
 
-    (new Duplicate())->run(collect([$newsletter]), []);
+    (new Duplicate)->run(collect([$newsletter]), []);
 
     expect(Newsletter::count())->toBe(2);
 
@@ -56,7 +56,7 @@ it('keeps the utm_source in the duplicated sendout settings', function () {
         ],
     ]);
 
-    (new Duplicate())->run(collect([$newsletter]), []);
+    (new Duplicate)->run(collect([$newsletter]), []);
 
     $duplicate = Newsletter::where('id', '!=', $newsletter->id)->first();
 
@@ -72,7 +72,7 @@ it('drops the utm_campaign and tracking toggle from the duplicate', function () 
         ],
     ]);
 
-    (new Duplicate())->run(collect([$newsletter]), []);
+    (new Duplicate)->run(collect([$newsletter]), []);
 
     $duplicate = Newsletter::where('id', '!=', $newsletter->id)->first();
 
@@ -82,15 +82,15 @@ it('drops the utm_campaign and tracking toggle from the duplicate', function () 
 it('only authorizes users who can create newsletters', function () {
     $newsletter = Newsletter::make();
 
-    expect((new Duplicate())->authorize(duplicateTestUser(), $newsletter))->toBeTrue();
-    expect((new Duplicate())->authorize(duplicateTestUser(super: false), $newsletter))->toBeFalse();
+    expect((new Duplicate)->authorize(duplicateTestUser(), $newsletter))->toBeTrue();
+    expect((new Duplicate)->authorize(duplicateTestUser(super: false), $newsletter))->toBeFalse();
 });
 
 it('is never authorized for bulk operations', function () {
-    expect((new Duplicate())->authorizeBulk(duplicateTestUser(), collect([Newsletter::make()])))->toBeFalse();
+    expect((new Duplicate)->authorizeBulk(duplicateTestUser(), collect([Newsletter::make()])))->toBeFalse();
 });
 
 it('is visible to newsletters', function () {
-    expect((new Duplicate())->visibleTo(Newsletter::make()))->toBeTrue();
-    expect((new Duplicate())->visibleTo(Subscriber::make()))->toBeFalse();
+    expect((new Duplicate)->visibleTo(Newsletter::make()))->toBeTrue();
+    expect((new Duplicate)->visibleTo(Subscriber::make()))->toBeFalse();
 });

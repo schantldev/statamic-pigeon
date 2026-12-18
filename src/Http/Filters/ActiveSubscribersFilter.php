@@ -19,7 +19,7 @@ class ActiveSubscribersFilter extends Filter
                 'options' => [
                     'false' => __('No'),
                     'true' => __('Yes'),
-                ]
+                ],
             ],
         ];
     }

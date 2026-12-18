@@ -22,7 +22,7 @@ class NewsletterPreview extends NewsletterMailable
             $this->subscriber = Subscriber::findActive($this->sendToEmail)->first();
             if ($this->subscriber && $this->newsletterType = 'newsletter') {
                 $this->initSubscriptionLinks($this->subscriber);
-            };
+            }
         }
     }
 
@@ -30,7 +30,9 @@ class NewsletterPreview extends NewsletterMailable
     {
         $listId = ['List-Id' => ''];
 
-        if (! $this->subscriber) return new Headers(text: $listId);
+        if (! $this->subscriber) {
+            return new Headers(text: $listId);
+        }
 
         return new Headers(
             text: [

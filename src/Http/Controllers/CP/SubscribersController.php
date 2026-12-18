@@ -73,7 +73,7 @@ class SubscribersController extends CpController
             'initialValues' => $fields->values(),
             'initialMeta' => $fields->meta(),
             'isCreating' => true,
-            'submitUrl' => cp_route('subscribers.store')
+            'submitUrl' => cp_route('subscribers.store'),
         ]);
     }
 
@@ -89,7 +89,7 @@ class SubscribersController extends CpController
         $newsletterLists = request('newsletter_lists');
 
         try {
-            $createSubscriber = new CreateSubscriber();
+            $createSubscriber = new CreateSubscriber;
             $createSubscriber($values, $newsletterLists, manualCreation: true);
             Toast::success(__('Saved'));
 
@@ -109,7 +109,7 @@ class SubscribersController extends CpController
 
         $values = [
             ...$subscriber->toArray(),
-            'newsletter_lists' => $subscriber->lists->pluck('id')
+            'newsletter_lists' => $subscriber->lists->pluck('id'),
         ];
 
         $blueprint = SubscriberBlueprint::make();
@@ -119,7 +119,7 @@ class SubscribersController extends CpController
             'blueprint' => $blueprint->toPublishArray(),
             'initialValues' => $fields->values(),
             'initialMeta' => $fields->meta(),
-            'submitUrl' => cp_route('subscribers.update', $subscriber->id)
+            'submitUrl' => cp_route('subscribers.update', $subscriber->id),
         ]);
     }
 
@@ -135,16 +135,17 @@ class SubscribersController extends CpController
         $newsletterLists = request('newsletter_lists');
 
         try {
-            $updateSubscriber = new UpdateSubscriber();
+            $updateSubscriber = new UpdateSubscriber;
             $updateSubscriber($subscriber, $values, $newsletterLists);
 
             return response([
-                'message' => __('Saved')
+                'message' => __('Saved'),
             ], Response::HTTP_OK);
         } catch (\Exception $e) {
             Log::error($e);
+
             return response([
-                'message' => __('Something went wrong')
+                'message' => __('Something went wrong'),
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }

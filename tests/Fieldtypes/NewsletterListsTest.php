@@ -9,7 +9,7 @@ it('maps newsletter lists to checkbox options ordered by name', function () {
     $alpha = NewsletterList::create(['list_id' => 'alpha', 'name' => 'Alpha']);
     $middle = NewsletterList::create(['list_id' => 'middle', 'name' => 'Middle']);
 
-    $fieldtype = new NewsletterLists();
+    $fieldtype = new NewsletterLists;
 
     expect($fieldtype->preload())->toBe([
         'options' => [
@@ -21,7 +21,7 @@ it('maps newsletter lists to checkbox options ordered by name', function () {
 });
 
 it('is not selectable in the blueprint builder', function () {
-    $fieldtype = new NewsletterLists();
+    $fieldtype = new NewsletterLists;
 
     expect($fieldtype->selectable())->toBeFalse();
 });
@@ -41,7 +41,7 @@ it('filters the renderable options to the current site', function () {
         'sites' => ['en'],
     ]);
 
-    $fieldtype = new NewsletterLists();
+    $fieldtype = new NewsletterLists;
 
     expect($fieldtype->extraRenderableFieldData())->toBe([
         'options' => [

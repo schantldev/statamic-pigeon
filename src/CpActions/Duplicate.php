@@ -4,9 +4,11 @@ namespace SchantlDev\Pigeon\CpActions;
 
 use Override;
 use SchantlDev\Pigeon\Models\Newsletter;
+use Statamic\Actions\Action;
+
 use function Statamic\trans as __;
 
-class Duplicate extends \Statamic\Actions\Action
+class Duplicate extends Action
 {
     protected $icon = 'duplicate';
 
@@ -50,8 +52,7 @@ class Duplicate extends \Statamic\Actions\Action
             ]);
 
             $duplicate->sendout_settings = [
-                'utm_source' =>
-                    isset($newsletter->sendout_settings['utm_source'])
+                'utm_source' => isset($newsletter->sendout_settings['utm_source'])
                         ? $newsletter->sendout_settings['utm_source']
                         : null,
             ];
