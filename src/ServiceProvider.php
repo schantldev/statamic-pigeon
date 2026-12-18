@@ -25,6 +25,7 @@ use Statamic\Facades\CP\Nav;
 use Statamic\Facades\Permission;
 use Statamic\Providers\AddonServiceProvider;
 use Statamic\Statamic;
+use Symfony\Component\Console\Output\ConsoleOutput;
 use Throwable;
 
 class ServiceProvider extends AddonServiceProvider
@@ -71,14 +72,14 @@ class ServiceProvider extends AddonServiceProvider
             $this->publishes([
                 __DIR__.'/../lang' => resource_path('lang/vendor/pigeon'),
             ], 'pigeon-lang');
-
-            if (! $this->app->environment('testing')) {
-                $this->ensureBatchesTableExists();
-            }
         }
 
         Statamic::booted(function () {
             $this->bootFieldsets();
+
+            if ($this->app->runningInConsole() && ! $this->app->environment('testing')) {
+                $this->ensureBatchesTableExists();
+            }
         });
     }
 
@@ -90,6 +91,8 @@ class ServiceProvider extends AddonServiceProvider
             if (Schema::hasTable($table)) {
                 return;
             }
+
+            (new ConsoleOutput)->writeln('<info>The job_batches table is required by Pigeon. The migration is published.</info>');
 
             Artisan::call('queue:batches-table');
         } catch (Throwable) {
