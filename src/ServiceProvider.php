@@ -67,10 +67,6 @@ class ServiceProvider extends AddonServiceProvider
             $this->publishes([
                 __DIR__.'/../lang' => resource_path('lang/vendor/pigeon'),
             ], 'pigeon-lang');
-
-            $this->publishes([
-                __DIR__.'/../config/config.php' => config_path('pigeon.php'),
-            ], 'config');
         }
 
         Statamic::booted(function () {
