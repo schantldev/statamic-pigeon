@@ -33,18 +33,30 @@ class Newsletter extends NewsletterMailable
     }
 
     /**
-     * The List-Id header according to RFC 2919
+     * The List-Id header according to RFC 2919.
+     *
+     * When the sendout targets exactly one newsletter list, the list's own
+     * persisted list id and name are used. For sendouts to all subscribers or
+     * to multiple lists, the default list id from the addon settings is used,
+     * as a message may only belong to a single list identity.
      */
     protected function listIdHeader(): ?string
     {
+        $lists = $this->newsletter->sendout_settings['lists'] ?? [];
+
+        if (count($lists) === 1 && Str::isUlid($listId = array_key_first($lists))) {
+            $listName = $lists[$listId] ?? $this->listName;
+        } else {
+            $listId = $this->listId;
+            $listName = $this->listName;
+        }
+
         $domain = Str::after($this->fromEmail ?? '', '@') ?: 'localhost';
-        $listId = Str::slug($this->listId) ?: 'newsletter';
+        $listId = Str::slug($listId) ?: 'newsletter';
 
         $value = "{$listId}.{$domain}";
 
-        if ($this->listName) {
-            $listName = $this->listName;
-
+        if ($listName) {
             // A phrase containing special characters must be a quoted string.
             if (Str::of($listName)->match('/[()<>@,;:".\[\]\x00-\x1F\x7F]/')->isNotEmpty()) {
                 $listName = '"'.str_replace(['\\', '"'], ['\\\\', '\\"'], $listName).'"';

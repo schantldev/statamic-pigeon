@@ -88,7 +88,7 @@ describe('newsletter state after sendout', function () {
         (new SendNewsletter($newsletter, NewsletterList::findMany([$listA->id, $listB->id]), now()))->handle();
 
         expect($newsletter->fresh()->sendout_settings)->toBe([
-            'lists' => ['List A', 'List B'],
+            'lists' => [$listA->list_id => 'List A', $listB->list_id => 'List B'],
         ]);
     });
 
@@ -109,7 +109,7 @@ describe('newsletter state after sendout', function () {
             'use_tracking_links' => true,
             'utm_source' => 'newsletter',
             'utm_campaign' => 'december-edition',
-            'lists' => ['List A'],
+            'lists' => [$list->list_id => 'List A'],
         ]);
     });
 

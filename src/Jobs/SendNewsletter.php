@@ -38,10 +38,10 @@ class SendNewsletter implements ShouldQueue
         $this->newsletter->sendout_count = $subscribers->count();
         $this->newsletter->sent_at = $this->sendoutTime;
 
-        if ($this->lists->isNotEmpty()) {
+        if ($this->lists?->isNotEmpty()) {
             $this->newsletter->sendout_settings = [
                 ...($this->newsletter->sendout_settings ?? []),
-                'lists' => $this->lists->pluck('name')->all(),
+                'lists' => $this->lists->pluck('name', 'list_id')->all(),
             ];
         }
 

@@ -1,7 +1,9 @@
 <?php
 
+use Illuminate\Support\Str;
 use SchantlDev\Pigeon\Mail\Newsletter as NewsletterMailable;
 use SchantlDev\Pigeon\Models\Newsletter;
+use SchantlDev\Pigeon\Models\NewsletterList;
 use SchantlDev\Pigeon\Models\Subscriber;
 
 function makeHeaderTestMailable(): NewsletterMailable
@@ -67,4 +69,66 @@ it('falls back to the localhost namespace when there is no from domain', functio
     ]);
 
     expect(makeHeaderTestMailable()->headers()->text['List-Id'])->toBe('<newsletter.localhost>');
+});
+
+it('uses the selected list id and name when the sendout targets a single list', function () {
+    fakeAddonSettings([
+        'send_from_email' => 'post@example.com',
+    ]);
+
+    $list = NewsletterList::factory()->create(['name' => 'List A']);
+    $newsletter = Newsletter::factory()->create([
+        'sendout_settings' => [
+            'lists' => [$list->list_id => 'List A'],
+        ],
+    ]);
+
+    $mailable = new NewsletterMailable(
+        $newsletter,
+        Subscriber::factory()->create(['email' => 'jane@example.com']),
+    );
+
+    expect($mailable->headers()->text['List-Id'])
+        ->toBe('List A <'.Str::lower($list->list_id).'.example.com>');
+});
+
+it('falls back to the default list id when the sendout targets multiple lists', function () {
+    fakeAddonSettings([
+        'send_from_email' => 'post@example.com',
+        'default_list_id' => 'newsletter',
+        'default_list_name' => 'Pigeon Post',
+    ]);
+
+    $listA = NewsletterList::factory()->create(['name' => 'List A']);
+    $listB = NewsletterList::factory()->create(['name' => 'List B']);
+    $newsletter = Newsletter::factory()->create([
+        'sendout_settings' => [
+            'lists' => [$listA->list_id => 'List A', $listB->list_id => 'List B'],
+        ],
+    ]);
+
+    $mailable = new NewsletterMailable(
+        $newsletter,
+        Subscriber::factory()->create(['email' => 'jane@example.com']),
+    );
+
+    expect($mailable->headers()->text['List-Id'])->toBe('Pigeon Post <newsletter.example.com>');
+});
+
+it('falls back to the default list id for sendout settings without list ids', function () {
+    fakeAddonSettings([
+        'send_from_email' => 'post@example.com',
+        'default_list_id' => 'newsletter',
+    ]);
+
+    $newsletter = Newsletter::factory()->create([
+        'sendout_settings' => ['lists' => ['List A']],
+    ]);
+
+    $mailable = new NewsletterMailable(
+        $newsletter,
+        Subscriber::factory()->create(['email' => 'jane@example.com']),
+    );
+
+    expect($mailable->headers()->text['List-Id'])->toBe('<newsletter.example.com>');
 });
