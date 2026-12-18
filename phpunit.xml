@@ -9,11 +9,11 @@
             <directory>tests</directory>
         </testsuite>
     </testsuites>
-
     <source>
-        <include>src</include>
+        <include>
+            <directory>src</directory>
+        </include>
     </source>
-
     <php>
         <env name="APP_KEY" value="base64:Q3N2q7DPklQUgOYCCuvxB7wWbZZCBFxj6rYHAWFHgLY="/>
         <env name="APP_URL" value="http://localhost"/>
