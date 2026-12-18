@@ -2,7 +2,9 @@
 
 namespace SchantlDev\Pigeon;
 
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 use SchantlDev\Pigeon\Blueprints\SettingsBlueprint;
 use SchantlDev\Pigeon\CpActions\Delete;
 use SchantlDev\Pigeon\CpActions\Duplicate;
@@ -23,6 +25,7 @@ use Statamic\Facades\CP\Nav;
 use Statamic\Facades\Permission;
 use Statamic\Providers\AddonServiceProvider;
 use Statamic\Statamic;
+use Throwable;
 
 class ServiceProvider extends AddonServiceProvider
 {
@@ -68,11 +71,39 @@ class ServiceProvider extends AddonServiceProvider
             $this->publishes([
                 __DIR__.'/../lang' => resource_path('lang/vendor/pigeon'),
             ], 'pigeon-lang');
+
+            if (! $this->app->environment('testing')) {
+                $this->bootJobBatchesMigration();
+            }
         }
 
         Statamic::booted(function () {
             $this->bootFieldsets();
         });
+    }
+
+    /**
+     * The newsletter sendout relies on Laravel's job batches, which require
+     * the "job_batches" table. Instead of shipping a duplicate of Laravel's
+     * own migration, Laravel's "queue:batches-table" command is executed, so
+     * the generated migration always matches the framework version. It is
+     * picked up by the next "php artisan migrate".
+     */
+    private function bootJobBatchesMigration(): void
+    {
+        $table = config('queue.batching.table', 'job_batches');
+
+        try {
+            if (Schema::hasTable($table)) {
+                return;
+            }
+
+            Artisan::call('queue:batches-table');
+        } catch (Throwable) {
+            // Don't let a missing or unusable database connection (e.g.
+            // build steps that run artisan without a database) break the
+            // command at hand.
+        }
     }
 
     private function bootPermissions(): static

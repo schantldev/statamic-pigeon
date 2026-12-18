@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'sendout' => [
+        // Subscribers are processed in chunks of this size, each running as its own queued job within the batch.
+        'chunk_size' => 250,
+    ],
+
     'theme' => [
         'primaryColor' => '#0084d1',
         'primaryComplementaryColor' => '#0069a8',
