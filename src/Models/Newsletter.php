@@ -3,8 +3,11 @@
 namespace SchantlDev\Pigeon\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use SchantlDev\Pigeon\Database\Factories\NewsletterFactory;
 
 #[Fillable([
     'subject',
@@ -16,9 +19,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'updated_at',
     'deleted_at']
 )]
+#[UseFactory(NewsletterFactory::class)]
 class Newsletter extends Model
 {
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
     public function casts(): array
     {

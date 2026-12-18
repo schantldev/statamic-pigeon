@@ -5,15 +5,19 @@ namespace SchantlDev\Pigeon\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use SchantlDev\Pigeon\Database\Factories\SubscriberFactory;
 use Override;
 
 #[Fillable(['email', 'security_token', 'site_handle', 'tester', 'active', 'merge'])]
+#[UseFactory(SubscriberFactory::class)]
 class Subscriber extends Model
 {
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
     #[Override]
     protected function casts(): array
